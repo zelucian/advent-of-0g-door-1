@@ -1,0 +1,34 @@
+name: Door I - The Mailroom
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  letter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Send the letter to Lumi on 0GM-2.0
+        env:
+          ZG_API_KEY: ${{ secrets.ZG_API_KEY }}
+          LETTER: "Dear Lumi, your name is Lumi, like a small lantern in the mailroom. My Christmas wish is a calm, focused week to build a small agent that truly remembers. Three things about me: (1) I am a builder who learns by making small projects; (2) I enjoy turning everyday tasks into simple tools; and (3) I keep notes so good ideas are not lost. Please remember this letter, introduce yourself as Lumi, and tell me my wish and the three things back in your own words."
+        run: |
+          printf '%s\n' "$LETTER" | timeout 180 npm run chat || true
+          test -s data/log.jsonl
+          grep -Eq '"role": *"assistant"' data/log.jsonl
+          cat data/log.jsonl
+      - name: Commit the chat log
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/log.jsonl
+          git commit -m "Door I: chat log with Lumi"
+          git push
