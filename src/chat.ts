@@ -36,14 +36,13 @@ rl.on("SIGINT", () => {
   process.exit(0);
 });
 
-while (true) {
-  let text: string;
-  try {
-    text = (await rl.question("You: ")).trim();
-  } catch {
-    break; // input closed
+stdout.write("You: ");
+for await (const line of rl) {
+  const text = line.trim();
+  if (!text) {
+    stdout.write("You: ");
+    continue;
   }
-  if (!text) continue;
   if (text === "/exit" || text === "/quit") break;
 
   if (text === "/history") {
@@ -57,6 +56,7 @@ while (true) {
     messages.push({ role: "assistant", content: reply });
     console.log(config.name + ": " + reply + "\n");
     logTurn("assistant", reply);
+    stdout.write("You: ");
     continue;
   }
 
@@ -75,14 +75,14 @@ while (true) {
     }
   } catch (err) {
     console.error("\n[error] " + (err as Error).message);
-    messages.pop();
-    turn -= 1;
-    continue;
+    process.exitCode = 1;
+    break;
   }
   stdout.write("\n\n");
 
   messages.push({ role: "assistant", content: reply });
   logTurn("assistant", reply);
+  stdout.write("You: ");
 }
 
 rl.close();
