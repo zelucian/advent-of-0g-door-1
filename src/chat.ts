@@ -7,11 +7,11 @@
 import { createInterface } from "node:readline/promises";
 import { stdin, stdout } from "node:process";
 import type OpenAI from "openai";
-import { loadConfig, makeClient, MODEL, systemMessage } from "./lib/client.js";
+import { createClient, loadConfig, MODEL, systemMessage } from "./lib/client.js";
 import { LOG_PATH, logTurn, readLog } from "./lib/log.js";
 
 const config = loadConfig();
-const client = makeClient();
+const client = createClient(config);
 
 const TOY_FACTORY_PROMPT =
   "Door II, The Toy Factory: you are now a small chat app built by zelucian. " +
