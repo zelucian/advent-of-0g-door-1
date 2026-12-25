@@ -1,0 +1,46 @@
+name: Door II - The Toy Factory
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  chat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Have a multi-turn conversation with Lumi (0GM-2.0)
+        env:
+          ZG_API_KEY: ${{ secrets.ZG_API_KEY }}
+        run: |
+          echo "Log lines before:"
+          wc -l data/log.jsonl
+          printf '%s\n' \
+            "Hi Lumi, it is Door II, The Toy Factory, on 25 December. I am zelucian, and today you are my small chat app that keeps our conversation." \
+            "My Christmas wish from Door I was a calm, focused 2027. In one short sentence, what was my wish?" \
+            "Give me one tiny toy-factory idea for a first version of an agent that remembers, in two sentences at most." \
+            "Turn that idea into a very short three-step build plan." \
+            "What did I ask you in my second message today? Answer briefly." \
+            "Summarise our whole conversation today in two sentences, including my name zelucian and my wish." \
+            "/history" \
+            | npm run chat
+          echo "Log lines after:"
+          wc -l data/log.jsonl
+      - name: Commit the conversation log
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/log.jsonl
+          if git diff --cached --quiet; then
+            echo "No log changes to commit."
+          else
+            git commit -m "Door II: multi-turn conversation with Lumi, log grows"
+            git push
+          fi
