@@ -1,0 +1,37 @@
+name: Door III - The Library
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Save chat log + notes + both sample stories to 0GM-2.0 memory (one call over 65,536 tokens)
+        env:
+          ZG_API_KEY: ${{ secrets.ZG_API_KEY }}
+        run: |
+          printf 'y\n' | npm run save -- --with notes-lumi.md samples/a-christmas-carol.txt samples/the-cricket-on-the-hearth.txt
+          echo "--- data/saves.jsonl ---"
+          cat data/saves.jsonl
+      - name: Commit the save record
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/saves.jsonl
+          if git diff --cached --quiet; then
+            echo "No save changes to commit."
+          else
+            git commit -m "Door III: save chat log + notes + stories to memory, saves.jsonl grows"
+            git push
+          fi
