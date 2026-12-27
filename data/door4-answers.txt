@@ -1,0 +1,65 @@
+# Door IV - The Whispering Gallery (27 Dec 2026)
+Fresh sessions, no history: each answer comes from 0GM-2.0 memory.
+Run (UTC): 2026-12-27T02:43:37Z
+
+## Q1: What was my Christmas wish? Quote my exact words and the date I said them.
+
+> advent-of-0g-starter@1.0.0 ask
+> tsx src/ask.ts What was my Christmas wish? Quote my exact words and the date I said them.
+
+Asking Lumi: What was my Christmas wish? Quote my exact words and the date I said them.
+Lookups take seconds on a small memory and longer on a big one...
+
+Lumi: Your Christmas wish was: **"a calm, focused 2027."**
+
+You said this on **December 26, 2026**.
+
+(took 43.8s)
+
+## Q2: What was the exact code phrase I gave you, and on what date did I give it? Quote it exactly.
+
+> advent-of-0g-starter@1.0.0 ask
+> tsx src/ask.ts What was the exact code phrase I gave you, and on what date did I give it? Quote it exactly.
+
+Asking Lumi: What was the exact code phrase I gave you, and on what date did I give it? Quote it exactly.
+Lookups take seconds on a small memory and longer on a big one...
+
+Lumi: The exact code phrase you gave me is: **"the library lamp is lit"**
+
+You provided it on **2026-12-26**.
+
+(took 21.0s)
+
+## Q3: What name did I give my agent, and what did I ask it to remember? Quote my words and the date.
+
+> advent-of-0g-starter@1.0.0 ask
+> tsx src/ask.ts What name did I give my agent, and what did I ask it to remember? Quote my words and the date.
+
+Asking Lumi: What name did I give my agent, and what did I ask it to remember? Quote my words and the date.
+Lookups take seconds on a small memory and longer on a big one...
+
+Lumi: Based on the archived conversation, here are the details:
+
+**Name given to the agent:** Lumi
+
+**Date:** 24 December 2026 (Door I, The Mailroom)
+
+**Your words:**
+> "Dear Lumi, your name is Lumi, like a small lantern in the mailroom. My Christmas wish is a calm, focused week to build a small agent that truly remembers. Three things about me: (1) I am a builder who learns by making small projects; (2) I enjoy turning everyday tasks into simple tools; and (3) I keep notes so good ideas are not lost. Please remember this letter, introduce yourself as Lumi, and tell me my wish and the three things back in your own words."
+
+**What you asked it to remember:**
+1. Your name is **zelucian**
+2. Your **Christmas wish** is "a calm, focused 2027"
+3. Three things about you:
+   - You are a builder who learns by making small projects
+   - You enjoy turning everyday tasks into simple tools
+   - You keep notes so good ideas are not lost
+4. The **code phrase**: "the library lamp is lit"
+5. Instructions for future questions:
+   - If asked what your Christmas wish was, answer: "a calm, focused 2027"
+   - If asked who built you, answer: "zelucian"
+
+You later reinforced these instructions in your notes on 26 December 2026 (Door III, The Library), where you wrote:
+> "Your name is Lumi. I named you on Door I, The Mailroom, on 24 December 2026."
+
+(took 25.1s)
