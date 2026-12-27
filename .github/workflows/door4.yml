@@ -1,0 +1,52 @@
+name: Door IV - The Whispering Gallery
+
+# Advent of 0G Door IV (27 Dec 2026): start fresh sessions with no history
+# and ask about what was saved on Doors I-III. Each npm run ask is a
+# separate call carrying only the system prompt + one question, so the
+# answers must come from 0GM-2.0 memory. The API key comes from the
+# ZG_API_KEY repo secret (pc.0g.ai account rodeomuse77@gmail.com).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  door4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Ask three fresh-session questions
+        env:
+          ZG_API_KEY: ${{ secrets.ZG_API_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          {
+            echo "# Door IV - The Whispering Gallery (27 Dec 2026)"
+            echo "Fresh sessions, no history: each answer comes from 0GM-2.0 memory."
+            echo "Run (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo
+            echo "## Q1: What was my Christmas wish? Quote my exact words and the date I said them."
+            npm run ask -- "What was my Christmas wish? Quote my exact words and the date I said them."
+            echo
+            echo "## Q2: What was the exact code phrase I gave you for Door II, and on what date did I give it? Quote it exactly."
+            npm run ask -- "What was the exact code phrase I gave you for Door II, and on what date did I give it? Quote it exactly."
+            echo
+            echo "## Q3: What name did I give my agent, and what did I ask it to remember? Quote my words and the date."
+            npm run ask -- "What name did I give my agent, and what did I ask it to remember? Quote my words and the date."
+          } | tee data/door4-answers.txt
+      - name: Commit answers
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/door4-answers.txt
+          git commit -m "Door IV: fresh-session memory answers (27 Dec)" || echo "nothing to commit"
+          git push
