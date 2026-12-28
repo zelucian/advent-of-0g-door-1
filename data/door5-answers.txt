@@ -1,0 +1,60 @@
+# Door V - The Workbench (28 Dec 2026)
+Agent: Claude Code via project .mcp.json (0gm-memory MCP server)
+Run (UTC): 2026-12-28T02:28:29Z
+
+## Install 0gm-memory
+creating virtual environment...
+installing 0gm-memory...
+done! ✨ 🌟 ✨
+  installed package 0gm-memory 0.1.1, installed using Python 3.14.4
+  These apps are now available
+    - 0gm-memory
+    - 0gm-msa-memory
+usage: 0gm-memory [-h] [--version]
+                  {serve,save,ask,status,hook,hook-worker,forget} ...
+
+Long-term memory for coding agents in 0GM-2.0's in-model memory (0GM-CMSA).
+Run without a command to serve MCP.
+
+## Save past sessions (public project transcript)
+door5-session.jsonl (plain): 12 new records (0 already buffered or saved), ~636 estimated tokens added.
+Buffered locally, NOT yet in wallet memory: 12 messages, ~636 estimated tokens. The server only saves calls above 65,536 tokens, so the buffer is sent at ~70,000 estimated tokens.
+save exit: 0
+
+## Ask about an old decision
+NO RELEVANT MESSAGES
+
+Also in the local buffer (recent sessions not yet saved to wallet memory):
+- [undated] Assistant: [2026-12-26] Agreed: API key only in the GitHub Actions secret / environment variable, never in the repo. That keeps the compute credit safe while the proof stays public.
+- [undated] User: [2026-12-26] Decision on secrets: the pc.0g.ai API key must live only in the ZG_API_KEY GitHub Actions secret and the ZGM_MEMORY_KEY environment variable, never committed to this public repo, because anyone could spend the compute credit if it leaked.
+
+[0GM-CMSA: memory tool read_memory, 29 memory documents read, 8s, $0.0054]
+ask exit: 0
+
+## Campaign-header call: npm run ask (X-0G-Source-Id: advent-of-0g)
+
+> advent-of-0g-starter@1.0.0 ask
+> tsx src/ask.ts what did I save today?
+
+Asking Lumi: what did I save today?
+Lookups take seconds on a small memory and longer on a big one...
+
+Lumi: Based on what I found in your saved notes from today (Door III, The Library, 26 December 2026), you saved:
+
+**Your Notes (Part 1):**
+- Information about Lumi (your name for me, given on Door I, 24 December 2026)
+- Your identity as zelucian, the builder
+- Your Christmas wish: a calm, focused 2027
+- Three things from your Door I letter: keep building small useful agents, keep learning every day, and keep costs at zero unless something is truly worth paying for
+- Details about Door II (The Toy Factory) and our multi-turn conversation
+- The tiny toy-factory idea for an agent that remembers
+- What you're building: Lumi, a small personal agent on 0GM-2.0 that remembers across days
+- The code phrase: "the library lamp is lit"
+
+**Your Notes (Part 2):**
+- The full text of "A Christmas Carol" by Charles Dickens (which you mentioned saving from the starter kit samples)
+
+You also noted that you're saving our whole chat log along with these notes and two Christmas stories ("A Christmas Carol" and "The Cricket on the Hearth").
+
+(took 4.5s)
+npm ask exit: 0
