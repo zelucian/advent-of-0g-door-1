@@ -1,0 +1,54 @@
+name: Door V - The Workbench
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  door5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install 0gm-memory, save session, ask, campaign-header call
+        env:
+          ZG_API_KEY: ${{ secrets.ZG_API_KEY }}
+          ZGM_MEMORY_KEY: ${{ secrets.ZG_API_KEY }}
+        run: |
+          mkdir -p data
+          {
+            echo "# Door V - The Workbench (28 Dec 2026)"
+            echo "Agent: Claude Code via project .mcp.json (0gm-memory MCP server)"
+            echo "Run (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo
+            echo "## Install 0gm-memory"
+            pipx install 0gm-memory
+            export PATH="$HOME/.local/bin:$PATH"
+            0gm-memory --help | head -n 5 || true
+            echo
+            echo "## Save past sessions (public project transcript)"
+            0gm-memory save data/door5-session.jsonl
+            echo "save exit: $?"
+            echo
+            echo "## Ask about an old decision"
+            0gm-memory ask "why did we decide to keep the API key only in a GitHub Actions secret and never in the repo?"
+            echo "ask exit: $?"
+            echo
+            echo "## Campaign-header call: npm run ask (X-0G-Source-Id: advent-of-0g)"
+            npm run ask -- "what did I save today?"
+            echo "npm ask exit: $?"
+          } 2>&1 | tee data/door5-answers.txt
+      - name: Commit answers
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/door5-answers.txt
+          git commit -m "Door V: 0gm-memory save + ask answers (28 Dec)" || echo "nothing to commit"
+          git push
