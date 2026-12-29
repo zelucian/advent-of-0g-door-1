@@ -47,7 +47,7 @@ export function createClient(config: AgentConfig, opts: ClientOptions = {}): Ope
   return new OpenAI({
     apiKey,
     baseURL: BASE_URL,
-    defaultHeaders: { [SOURCE_HEADER]: config.sourceId },
+    defaultHeaders: { [SOURCE_HEADER]: config.sourceId, "X-0G-Campaign": "advent-of-0g" },
     timeout: opts.timeoutMs ?? 5 * 60 * 1000,
     maxRetries: opts.maxRetries ?? 2,
     ...(opts.fetch ? { fetch: opts.fetch } : {}),

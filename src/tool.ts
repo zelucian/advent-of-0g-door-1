@@ -26,6 +26,27 @@ const tools: OpenAI.ChatCompletionTool[] = [
       },
     },
   },
+  {
+    // Door VI, my own tool: fetch the current gift list back from disk,
+    // optionally filtered to one person, so the agent can answer
+    // "what is on my gift list?" from real data instead of guessing.
+    type: "function",
+    function: {
+      name: "check_gift_list",
+      description:
+        "Fetch the user's current gift list from storage. Optionally filter to one person. Use this whenever the user asks what is on the gift list or what gift is planned for someone.",
+      parameters: {
+        type: "object",
+        properties: {
+          person: {
+            type: "string",
+            description: "Optional: only return gifts for this person",
+          },
+        },
+        required: [],
+      },
+    },
+  },
 ];
 
 function readGifts(): Gift[] {
@@ -42,13 +63,27 @@ function runTool(name: string, rawArgs: string): string {
     writeFileSync(GIFTS_PATH, JSON.stringify(gifts, null, 2));
     return JSON.stringify({ ok: true, count: gifts.length, list: gifts.map((g) => `${g.person}: ${g.gift}`) });
   }
+  if (name === "check_gift_list") {
+    const args = JSON.parse(rawArgs || "{}") as { person?: string };
+    const all = readGifts();
+    const gifts = args.person
+      ? all.filter((g) => g.person.toLowerCase() === args.person!.toLowerCase())
+      : all;
+    return JSON.stringify({
+      ok: true,
+      filter: args.person ?? null,
+      count: gifts.length,
+      total: all.length,
+      list: gifts.map((g) => `${g.person}: ${g.gift} (added ${g.added})`),
+    });
+  }
   return JSON.stringify({ ok: false, error: `unknown tool ${name}` });
 }
 
 const config = loadConfig();
 const client = createClient(config);
 const messages: OpenAI.ChatCompletionMessageParam[] = [
-  { role: "system", content: `${systemMessage(config)} You can keep a gift list with the add_to_gift_list tool.` },
+  { role: "system", content: `${systemMessage(config)} You can keep a gift list with the add_to_gift_list tool, and fetch it back with the check_gift_list tool. When the user asks what is on the gift list, always call check_gift_list instead of answering from memory.` },
 ];
 
 async function turn(text: string): Promise<void> {

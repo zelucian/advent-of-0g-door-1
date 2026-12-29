@@ -1,0 +1,59 @@
+name: Door VI - The Reindeer Stables
+
+# Advent of 0G Door VI (29 Dec 2026): give the agent its first tools.
+# 1) Run the starter example tool (add_to_gift_list) via npm run tool.
+# 2) My own tool check_gift_list (src/tool.ts) fetches the gift list
+#    back from data/gifts.json; ask questions that make the agent call it.
+# Model 0gm-2.0, campaign headers X-0G-Source-Id + X-0G-Campaign:
+# advent-of-0g (src/lib/client.ts). The API key comes from the
+# ZG_API_KEY repo secret (pc.0g.ai account rodeomuse77@gmail.com).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  door6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Example tool, then my own tool fetches the list
+        env:
+          ZG_API_KEY: ${{ secrets.ZG_API_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          {
+            echo "# Door VI - The Reindeer Stables (29 Dec 2026)"
+            echo "Model: 0gm-2.0, tools: add_to_gift_list (starter example) + check_gift_list (my own tool)"
+            echo "Run (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo
+            echo "## 1. Example tool: add a wooden train for Emma"
+            npm run tool -- "Add a wooden train for Emma to the gift list."
+            echo
+            echo "## 2. Example tool again: add a scarf for my sister"
+            npm run tool -- "Add a scarf for my sister to the gift list."
+            echo
+            echo "## 3. Make it fetch: what is on my gift list?"
+            npm run tool -- "What is on my gift list right now? Fetch it with your check_gift_list tool and tell me every entry."
+            echo
+            echo "## 4. Make it fetch filtered: what did I plan for Emma?"
+            npm run tool -- "What gift did I plan for Emma? Check the gift list with your tool before answering."
+          } | tee data/door6-answers.txt
+      - name: Commit answers and gift list
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/door6-answers.txt data/gifts.json
+          git commit -m "Door VI: tool-calling answers + gift list (29 Dec)" || echo "nothing to commit"
+          git push
