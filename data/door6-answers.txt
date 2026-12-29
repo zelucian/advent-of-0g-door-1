@@ -1,0 +1,46 @@
+# Door VI - The Reindeer Stables (29 Dec 2026)
+Model: 0gm-2.0, tools: add_to_gift_list (starter example) + check_gift_list (my own tool)
+Run (UTC): 2026-12-29T02:27:04Z
+
+## 1. Example tool: add a wooden train for Emma
+
+> advent-of-0g-starter@1.0.0 tool
+> tsx src/tool.ts Add a wooden train for Emma to the gift list.
+
+  [tool] add_to_gift_list({"person": "Emma", "gift": "wooden train"}) -> {"ok":true,"count":1,"list":["Emma: wooden train"]}
+Lumi: I've added a wooden train for Emma to your gift list!
+
+
+## 2. Example tool again: add a scarf for my sister
+
+> advent-of-0g-starter@1.0.0 tool
+> tsx src/tool.ts Add a scarf for my sister to the gift list.
+
+  [tool] add_to_gift_list({"person": "sister", "gift": "scarf"}) -> {"ok":true,"count":2,"list":["Emma: wooden train","sister: scarf"]}
+Lumi: Done! I've added a scarf for your sister to the gift list. Your list now includes:
+- Emma: wooden train
+- Sister: scarf
+
+
+## 3. Make it fetch: what is on my gift list?
+
+> advent-of-0g-starter@1.0.0 tool
+> tsx src/tool.ts What is on my gift list right now? Fetch it with your check_gift_list tool and tell me every entry.
+
+  [tool] check_gift_list({"person": ""}) -> {"ok":true,"filter":"","count":2,"total":2,"list":["Emma: wooden train (added 2026-12-29T02:27:14.801Z)","sister: scarf (added 2026-12-29T02:27:18.788Z)"]}
+Lumi: Here's what's currently on your gift list:
+
+1. **Emma** - wooden train (added December 29, 2026)
+2. **Sister** - scarf (added December 29, 2026)
+
+You have two gift ideas saved so far! Let me know if you'd like to add anything else or if you need to check the list for a specific person.
+
+
+## 4. Make it fetch filtered: what did I plan for Emma?
+
+> advent-of-0g-starter@1.0.0 tool
+> tsx src/tool.ts What gift did I plan for Emma? Check the gift list with your tool before answering.
+
+  [tool] check_gift_list({"person": "Emma"}) -> {"ok":true,"filter":"Emma","count":1,"total":2,"list":["Emma: wooden train (added 2026-12-29T02:27:14.801Z)"]}
+Lumi: You planned to get Emma a wooden train.
+
