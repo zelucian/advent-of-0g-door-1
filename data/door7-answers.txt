@@ -1,0 +1,18 @@
+# Door VII - The Sleigh Launch (30 Dec 2026)
+Shipped: public repo https://github.com/zelucian/advent-of-0g-door-1
+Fresh session, no history: the answer comes from 0GM-2.0 memory.
+Run (UTC): 2026-12-30T02:25:33Z
+
+## What was my Christmas wish? Quote my exact words and the date I said them.
+
+> advent-of-0g-starter@1.0.0 ask
+> tsx src/ask.ts What was my Christmas wish? Quote my exact words and the date I said them.
+
+Asking Lumi: What was my Christmas wish? Quote my exact words and the date I said them.
+Lookups take seconds on a small memory and longer on a big one...
+
+Lumi: Your Christmas wish was: **"a calm, focused 2027."**
+
+You said this on **December 26, 2026**.
+
+(took 1.6s)
