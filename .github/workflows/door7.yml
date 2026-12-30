@@ -1,0 +1,50 @@
+name: Door VII - The Sleigh Launch
+
+# Advent of 0G Door VII (30 Dec 2026): ship it. The repo is public;
+# ask the Door IV question one last time in a fresh session (no history)
+# so the answer comes from 0GM-2.0 memory, for the Memory Card.
+# Model 0gm-2.0, campaign headers X-0G-Source-Id + X-0G-Campaign:
+# advent-of-0g (src/lib/client.ts). The API key comes from the
+# ZG_API_KEY repo secret (pc.0g.ai account rodeomuse77@gmail.com).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  door7:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Ask the Door IV question one last time (fresh session)
+        env:
+          ZG_API_KEY: ${{ secrets.ZG_API_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          {
+            echo "# Door VII - The Sleigh Launch (30 Dec 2026)"
+            echo "Shipped: public repo https://github.com/zelucian/advent-of-0g-door-1"
+            echo "Fresh session, no history: the answer comes from 0GM-2.0 memory."
+            echo "Run (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo
+            echo "## What was my Christmas wish? Quote my exact words and the date I said them."
+            npm run ask -- "What was my Christmas wish? Quote my exact words and the date I said them."
+          } | tee data/door7-answers.txt
+      - name: Commit answers
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/door7-answers.txt
+          git commit -m "Door VII: Door IV question asked one last time (30 Dec)" || echo "nothing to commit"
+          git push
